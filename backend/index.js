@@ -9,9 +9,12 @@ const app = express();
 
 connectDb();
 
-const allowedOrigins = [
-  "http://localhost:5173",
-];
+const defaultOrigins = ["http://localhost:5173"];
+const envOrigins = (process.env.CORS_WHITELIST_URLS || "")
+  .split(",")
+  .map((url) => url.trim())
+  .filter(Boolean);
+const allowedOrigins = [...new Set([...defaultOrigins, ...envOrigins])];
 
 app.use(
   cors({
